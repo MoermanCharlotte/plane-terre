@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ============================================================
+         MÉTADONNÉES ET CONFIGURATION
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plane & Terre - Sièges d'Avion Premium</title>
+    
+    <!-- Framework CSS Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <!-- ============================================================
+         BANNEAU COOKIES (RGPD)
+         ============================================================ -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 z-50 shadow-2xl transform translate-y-full transition-transform duration-500">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-sm">
+                <p class="font-semibold mb-2">Respect de votre vie privée</p>
+                <p>Nous utilisons des cookies pour améliorer votre expérience. <a href="politique-confidentialite.html" class="underline hover:text-blue-400">En savoir plus</a></p>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="acceptCookies()" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded transition">Accepter</button>
+                <button onclick="rejectCookies()" class="bg-gray-700 hover:bg-gray-600 px-6 py-2 rounded transition">Refuser</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         BARRE DE NAVIGATION PRINCIPAL
+         ============================================================ -->
+    <nav class="sticky top-0 bg-white shadow-lg z-40">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+            <!-- Logo et titre de la marque -->
+            <a href="index.html" class="flex items-center gap-4">
+                <!-- Image logo -->
+                <div class="h-20 w-20 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-white">
+                    <img src="images/Design sans titre (16).png" alt="Plane & Terre" class="h-20 w-20 object-contain">
+                </div>
+                <!-- Texte du logo (masqué sur mobile) -->
+                <div class="hidden sm:flex flex-col">
+                    <div class="text-4xl font-black tracking-tight">
+                        <span style="color: #163c61">Plane</span>
+                        <span style="color: #578540" class="mx-1">&</span>
+                        <span style="color: #578540">Terre</span>
+                    </div>
+                    <div class="text-sm font-semibold tracking-widest uppercase" style="color: #163c61">Confort Aérien Premium</div>
+                </div>
+            </a>
+            
+            <!-- Menu de navigation + Panier -->
+            <div class="flex items-center gap-6">
+                <a href="index.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Accueil</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="produits.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Produits</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <!-- Icône panier avec badge de compte -->
+                <a href="panier.html" class="relative transition hover:scale-110" style="color: #163c61">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 8m10 0l2-8m0 0h3.6"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         SECTION HEROIQUE (Hero)
+         ============================================================ -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Image de fond avec overlay sombre -->
+        <div class="absolute inset-0">
+            <img src="images/image-accueil.jpg" alt="Avion" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <!-- Contenu du héros: titre + description + CTA -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-6xl md:text-8xl font-bold text-white mb-6 animate-fade-in leading-tight" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3)">
+                Le Confort <span class="animate-float" style="color: #578540">en Vol</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-white mb-8 animate-fade-in animation-delay-500 drop-shadow-md">
+                Découvrez nos sièges d'avion premium, conçus pour votre bien-être en altitude
+            </p>
+            <!-- Boutons d'action -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in animation-delay-1000">
+                <a href="produits.html" class="text-white px-8 py-4 rounded-lg font-semibold transition transform hover:scale-105 relative overflow-hidden group" style="background-color: #163c61">
+                    <span class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity" style="background-color: white"></span>
+                    <span class="relative">Voir les Produits</span>
+                </a>
+                <a href="#features" class="text-white px-8 py-4 rounded-lg font-semibold transition transform hover:scale-105 relative overflow-hidden group" style="background-color: #578540">
+                    <span class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity" style="background-color: white"></span>
+                    <span class="relative">En Savoir Plus</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION FONCTIONNALITES (Features)
+         ============================================================ -->
+    <section id="features" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-900">Pourquoi Nous Choisir</h2>
+            <!-- Grille de 3 cartes de fonctionnalités -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1: Confort -->
+                <div class="feature-card group p-8 rounded-lg hover:shadow-2xl transition duration-300 transform hover:scale-105 border border-gray-200">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-4 group-hover:text-white transition" style="background-color: rgba(87, 133, 64, 0.1)">
+                        <svg class="w-8 h-8 transition" style="color: #578540" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Confort Optimal</h3>
+                    <p class="text-gray-600">Sièges ergonomiques avec rembourrage premium pour les longs vols</p>
+                </div>
+
+                <!-- Feature 2: Prix -->
+                <div class="feature-card group p-8 rounded-lg hover:shadow-2xl transition duration-300 transform hover:scale-105 border border-gray-200">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-4 group-hover:text-white transition" style="background-color: rgba(87, 133, 64, 0.1)">
+                        <svg class="w-8 h-8 transition" style="color: #578540" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Prix Compétitif</h3>
+                    <p class="text-gray-600">Les meilleurs prix du marché pour la qualité supérieure</p>
+                </div>
+
+                <!-- Feature 3: Qualité -->
+                <div class="feature-card group p-8 rounded-lg hover:shadow-2xl transition duration-300 transform hover:scale-105 border border-gray-200">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-4 group-hover:text-white transition" style="background-color: rgba(87, 133, 64, 0.1)">
+                        <svg class="w-8 h-8 transition" style="color: #578540" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Qualité Garantie</h3>
+                    <p class="text-gray-600">Tous nos sièges respectent les normes aéronautiques internationales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION CTA (Call To Action)
+         ============================================================ -->
+    <section class="py-16 px-4 text-white" style="background: linear-gradient(135deg, #163c61 0%, #578540 100%)">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6">Prêt à Voler Confortablement ?</h2>
+            <p class="text-lg mb-8 opacity-90">Explorez notre collection exclusive de sièges d'avion</p>
+            <a href="produits.html" class="cta-button inline-block text-white px-8 py-3 rounded-lg font-bold transition transform hover:scale-105" style="background-color: #578540">
+                Voir nos Produits
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER (Pied de page)
+         ============================================================ -->
+    <!-- Contient 4 colonnes: A propos, Navigation, Legal, Contact -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <!-- Colonne 1: À propos -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Plane & Terre</h4>
+                <p class="text-sm">Les meilleurs sièges d'avion pour votre confort</p>
+            </div>
+            <!-- Colonne 2: Navigation -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Navigation</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="index.html" class="hover:text-white transition">Accueil</a></li>
+                    <li><a href="produits.html" class="hover:text-white transition">Produits</a></li>
+                    <li><a href="panier.html" class="hover:text-white transition">Panier</a></li>
+                </ul>
+            </div>
+            <!-- Colonne 3: Légal -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Légal</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="politique-confidentialite.html" class="hover:text-white transition">Politique de Confidentialité</a></li>
+                    <li><a href="conditions-utilisation.html" class="hover:text-white transition">Conditions d'Utilisation</a></li>
+                    <li><a href="mentions-legales.html" class="hover:text-white transition">Mentions Légales</a></li>
+                </ul>
+            </div>
+            <!-- Colonne 4: Contact -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Contact</h4>
+                <ul class="text-sm space-y-2">
+                    <li>Email: info@planeeterre.com</li>
+                    <li>Tél: +33 1 23 45 67 89</li>
+                </ul>
+            </div>
+        </div>
+        <!-- Copyright -->
+        <div class="border-t border-gray-700 pt-8">
+            <p class="text-center text-sm">&copy; 2026 Plane & Terre. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         INITIALISATION ET SCRIPTS
+         ============================================================ -->
+    <!-- Charge le script principal (animations, gestion du panier, etc.) -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ============================================================
+         METADONNEES ET CONFIGURATION
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Sièges - Plane & Terre</title>
+    
+    <!-- Framework CSS Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <!-- ============================================================
+         BARRE DE NAVIGATION PRINCIPAL
+         ============================================================ -->
+    <!-- Navigation fixe avec logo, menu et icône panier -->
+    <nav class="sticky top-0 bg-white shadow-lg z-40">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="h-20 w-20 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-white">
+                    <img src="images/Design sans titre (16).png" alt="Plane & Terre" class="h-20 w-20 object-contain">
+                </div>
+                <div class="hidden sm:flex flex-col">
+                    <div class="text-4xl font-black tracking-tight">
+                        <span style="color: #163c61">Plane</span>
+                        <span style="color: #578540" class="mx-1">&</span>
+                        <span style="color: #578540">Terre</span>
+                    </div>
+                    <div class="text-sm font-semibold tracking-widest uppercase" style="color: #163c61">Confort Aérien Premium</div>
+                </div>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="index.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Accueil</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="produits.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Produits</span>
+                    <span class="absolute bottom-0 left-0 w-full h-0.5 transition-all duration-300 ease-out" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="panier.html" class="relative transition hover:scale-110" style="color: #163c61">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 8m10 0l2-8m0 0h3.6"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         EN-TETE DE PAGE (Header)
+         ============================================================ -->
+    <!-- Section de titre et description des produits -->
+    <section class="py-12 px-4 text-white" style="background: linear-gradient(135deg, #163c61 0%, #578540 100%)">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Nos Sièges Premium</h1>
+            <p class="text-lg opacity-90">Découvrez notre sélection exclusive de sièges d'avion de haute qualité</p>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION FILTRES ET TRI
+         ============================================================ -->
+    <!-- Filtres par catégorie et tri par prix pour la grille de produits -->
+    <section class="py-8 px-4 border-b border-gray-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Filtrer par catégorie:</label>
+                    <select id="filter-category" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none text-gray-900 bg-white" style="border-color: #163c61; color: #163c61" onchange="displayProducts()">
+                        <option value="">Tous les sièges</option>
+                        <option value="economique">Économique</option>
+                        <option value="affaires">Affaires</option>
+                        <option value="premiere">Première Classe</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Trier par prix:</label>
+                    <select id="sort-price" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none text-gray-900 bg-white" style="border-color: #163c61; color: #163c61" onchange="displayProducts()">
+                        <option value="">Par défaut</option>
+                        <option value="asc">Prix croissant</option>
+                        <option value="desc">Prix décroissant</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         GRILLE DE PRODUITS
+         ============================================================ -->
+    <!-- Conteneur pour les cartes de produits (generatedées dynamiquement par JavaScript) -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Les cartes de produits seront générées dynamiquement par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER (Pied de page)
+         ============================================================ -->
+    <!-- Contient 4 colonnes: A propos, Navigation, Legal, Contact -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h4 class="font-bold text-white mb-4">Plane & Terre</h4>
+                <p class="text-sm">Les meilleurs sièges d'avion pour votre confort</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Navigation</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="index.html" class="hover:text-white transition">Accueil</a></li>
+                    <li><a href="produits.html" class="hover:text-white transition">Produits</a></li>
+                    <li><a href="panier.html" class="hover:text-white transition">Panier</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Légal</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="politique-confidentialite.html" class="hover:text-white transition">Politique de Confidentialité</a></li>
+                    <li><a href="conditions-utilisation.html" class="hover:text-white transition">Conditions d'Utilisation</a></li>
+                    <li><a href="mentions-legales.html" class="hover:text-white transition">Mentions Légales</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Contact</h4>
+                <ul class="text-sm space-y-2">
+                    <li>Email: info@planeeterre.com</li>
+                    <li>Tél: +33 1 23 45 67 89</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8">
+            <p class="text-center text-sm">&copy; 2026 Plane & Terre. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         INITIALISATION ET SCRIPTS
+         ============================================================ -->
+    <!-- Charge le script principal et initialise l'affichage des produits -->
+    <script src="script.js"></script>
+    <script>
+        // Initialise l'affichage des produits au chargement de la page
+        document.addEventListener('DOMContentLoaded', displayProducts);
+        // Recharge les produits lors du changement de filtre de catégorie
+        document.getElementById('filter-category').addEventListener('change', displayProducts);
+        // Recharge les produits lors du changement de tri par prix
+        document.getElementById('sort-price').addEventListener('change', displayProducts);
+    </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ============================================================
+         METADONNEES ET CONFIGURATION
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de Confidentialité - Plane & Terre</title>
+    <!-- Framework CSS Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <!-- ============================================================
+         BARRE DE NAVIGATION PRINCIPAL
+         ============================================================ -->
+    <!-- Navigation fixe avec logo, menu et icône panier -->
+    <nav class="sticky top-0 bg-white shadow-lg z-40">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="h-20 w-20 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-white">
+                    <img src="images/Design sans titre (16).png" alt="Plane & Terre" class="h-20 w-20 object-contain">
+                </div>
+                <div class="hidden sm:flex flex-col">
+                    <div class="text-4xl font-black tracking-tight">
+                        <span style="color: #163c61">Plane</span>
+                        <span style="color: #578540" class="mx-1">&</span>
+                        <span style="color: #578540">Terre</span>
+                    </div>
+                    <div class="text-sm font-semibold tracking-widest uppercase" style="color: #163c61">Confort Aérien Premium</div>
+                </div>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="index.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Accueil</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="produits.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Produits</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="panier.html" class="relative transition hover:scale-110" style="color: #163c61">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 8m10 0l2-8m0 0h3.6"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         CONTENU PRINCIPAL
+         ============================================================ -->
+    <!-- Section pour la politique de confidentialité -->
+    <div class="max-w-4xl mx-auto px-4 py-16">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">Politique de Confidentialité</h1>
+
+        <div class="prose prose-lg text-gray-700 space-y-8">
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Introduction</h2>
+                <p>Plane & Terre (« nous », « notre ») s'engage à protéger votre vie privée. Cette Politique de Confidentialité explique nos pratiques concernant la collecte, l'utilisation et la divulgation de vos données personnelles en vertu du Règlement Général sur la Protection des Données (RGPD).</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Données Collectées</h2>
+                <p>Nous collectons les types de données suivants :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Données d'Identité :</strong> Nom, prénom, adresse email, numéro de téléphone</li>
+                    <li><strong>Données d'Adresse :</strong> Adresse postale, code postal, ville, pays</li>
+                    <li><strong>Données de Paiement :</strong> Informations de carte bancaire (traitées de manière sécurisée)</li>
+                    <li><strong>Données de Navigation :</strong> Adresse IP, type de navigateur, pages visitées</li>
+                    <li><strong>Données de Commande :</strong> Historique d'achats, articles consultés</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Base Juridique du Traitement</h2>
+                <p>Nous traitons vos données sur les bases juridiques suivantes :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Consentement :</strong> Vous avez donné votre consentement explicite</li>
+                    <li><strong>Contrat :</strong> Données nécessaires pour exécuter votre commande</li>
+                    <li><strong>Obligation Légale :</strong> Conformité avec la législation fiscale</li>
+                    <li><strong>Intérêts Légitimes :</strong> Amélioration de nos services</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Utilisation des Données</h2>
+                <p>Nous utilisons vos données pour :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Traiter et expédier votre commande</li>
+                    <li>Vous envoyer des confirmations et mises à jour</li>
+                    <li>Vous contacter concernant votre commande</li>
+                    <li>Améliorer notre site web et nos services</li>
+                    <li>Vous envoyer des offres promotionnelles (avec votre consentement)</li>
+                    <li>Nous conformer aux obligations légales</li>
+                    <li>Détecter et prévenir les fraudes</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Partage des Données</h2>
+                <p>Nous partageons vos données avec :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Prestataires de Paiement :</strong> Pour traiter vos paiements de manière sécurisée</li>
+                    <li><strong>Fournisseurs Logistiques :</strong> Pour l'expédition de vos commandes</li>
+                    <li><strong>Autorités Publiques :</strong> Si la loi l'exige</li>
+                </ul>
+                <p class="mt-4">Nous ne vendons jamais vos données à des tiers.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">6. Cookies</h2>
+                <p>Notre site utilise des cookies pour :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Cookies de Session :</strong> Gérer votre panier</li>
+                    <li><strong>Cookies de Préférence :</strong> Mémoriser vos choix</li>
+                    <li><strong>Cookies Analytiques :</strong> Analyser l'utilisation du site</li>
+                </ul>
+                <p class="mt-4">Vous pouvez gérer vos cookies dans les paramètres de votre navigateur.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">7. Vos Droits RGPD</h2>
+                <p>Vous avez les droits suivants :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Droit d'Accès :</strong> Accéder à vos données personnelles</li>
+                    <li><strong>Droit de Rectification :</strong> Corriger vos données inexactes</li>
+                    <li><strong>Droit à l'Oubli :</strong> Demander la suppression de vos données</li>
+                    <li><strong>Droit à la Limitation :</strong> Limiter le traitement de vos données</li>
+                    <li><strong>Droit à la Portabilité :</strong> Recevoir vos données dans un format structuré</li>
+                    <li><strong>Droit d'Opposition :</strong> Vous opposer au traitement</li>
+                    <li><strong>Droit de Retrait du Consentement :</strong> Retirer votre consentement à tout moment</li>
+                </ul>
+                <p class="mt-4">Pour exercer ces droits, contactez-nous à <a href="mailto:privacy@planeeterre.com" class="text-blue-600 hover:underline">privacy@planeeterre.com</a></p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">8. Conservation des Données</h2>
+                <p>Nous conservons vos données :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Données de Commande :</strong> 5 ans (obligation légale)</li>
+                    <li><strong>Données Marketing :</strong> Jusqu'au retrait du consentement</li>
+                    <li><strong>Données de Navigation :</strong> 13 mois maximum</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">9. Sécurité des Données</h2>
+                <p>Nous utilisons :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Chiffrement SSL/TLS pour toutes les données sensibles</li>
+                    <li>Pare-feu et systèmes de sécurité avancés</li>
+                    <li>Accès restreint aux données personnelles</li>
+                    <li>Audits de sécurité réguliers</li>
+                </ul>
+                <p class="mt-4">Bien que nous fassions notre maximum, aucun système n'est 100% sécurisé.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">10. Transferts Internationaux</h2>
+                <p>Si vos données sont transférées en dehors de l'UE, nous utilisons des mécanismes conformes au RGPD (Clauses Contractuelles Types, Décisions d'Adéquation).</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">11. Responsable de Traitement</h2>
+                <p>
+                    <strong>Plane & Terre</strong><br>
+                    123 Avenue du Vol<br>
+                    75001 Paris, France<br>
+                    Email: <a href="mailto:info@planeeterre.com" class="text-blue-600 hover:underline">info@planeeterre.com</a><br>
+                    Tél: +33 1 23 45 67 89
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">12. Délégué à la Protection des Données</h2>
+                <p>
+                    Email: <a href="mailto:dpo@planeeterre.com" class="text-blue-600 hover:underline">dpo@planeeterre.com</a>
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">13. Modifications de la Politique</h2>
+                <p>Nous pouvons mettre à jour cette politique à tout moment. Les modifications seront publiées sur cette page avec la date de mise à jour.</p>
+                <p class="text-sm text-gray-600 mt-4"><strong>Dernière mise à jour :</strong> 24 février 2026</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">14. Réclamations</h2>
+                <p>Si vous avez une réclamation concernant notre traitement de vos données, vous pouvez nous contacter directement ou soumettre une plainte auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" class="text-blue-600 hover:underline">www.cnil.fr</a>).</p>
+            </section>
+        </div>
+
+        <div class="mt-12 p-6 bg-blue-50 rounded-lg border border-blue-200">
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Des questions ?</h3>
+            <p class="text-gray-700">Si vous avez des questions concernant cette politique ou vos données, contactez-nous à <a href="mailto:privacy@planeeterre.com" class="text-blue-600 hover:underline">privacy@planeeterre.com</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4 mt-16">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h4 class="font-bold text-white mb-4">Plane & Terre</h4>
+                <p class="text-sm">Les meilleurs sièges d'avion pour votre confort</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Navigation</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="index.html" class="hover:text-white transition">Accueil</a></li>
+                    <li><a href="produits.html" class="hover:text-white transition">Produits</a></li>
+                    <li><a href="panier.html" class="hover:text-white transition">Panier</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Légal</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="politique-confidentialite.html" class="hover:text-white transition">Politique de Confidentialité</a></li>
+                    <li><a href="conditions-utilisation.html" class="hover:text-white transition">Conditions d'Utilisation</a></li>
+                    <li><a href="mentions-legales.html" class="hover:text-white transition">Mentions Légales</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Contact</h4>
+                <ul class="text-sm space-y-2">
+                    <li>Email: info@planeeterre.com</li>
+                    <li>Tél: +33 1 23 45 67 89</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8">
+            <p class="text-center text-sm">&copy; 2026 Plane & Terre. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

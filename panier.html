@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ============================================================
+         METADONNEES ET CONFIGURATION
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - Plane & Terre</title>
+    
+    <!-- Framework CSS Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- ============================================================
+         BARRE DE NAVIGATION PRINCIPAL
+         ============================================================ -->
+    <!-- Navigation fixe avec logo, menu et icône panier -->
+    <nav class="sticky top-0 bg-white shadow-lg z-40">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="h-20 w-20 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-white">
+                    <img src="images/Design sans titre (16).png" alt="Plane & Terre" class="h-20 w-20 object-contain">
+                </div>
+                <div class="hidden sm:flex flex-col">
+                    <div class="text-4xl font-black tracking-tight">
+                        <span style="color: #163c61">Plane</span>
+                        <span style="color: #578540" class="mx-1">&</span>
+                        <span style="color: #578540">Terre</span>
+                    </div>
+                    <div class="text-sm font-semibold tracking-widest uppercase" style="color: #163c61">Confort Aérien Premium</div>
+                </div>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="index.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Accueil</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="produits.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Produits</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="panier.html" class="relative transition hover:scale-110" style="color: #163c61">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 8m10 0l2-8m0 0h3.6"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         EN-TETE DE PAGE (Header)
+         ============================================================ -->
+    <!-- Section de titre et description du panier -->
+    <section class="py-8 px-4 bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-gray-900">Mon Panier</h1>
+            <p class="text-gray-600 mt-2">Vérifiez et finalisez votre commande</p>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CONTENU DU PANIER
+         ============================================================ -->
+    <!-- Section principale avec articles du panier et résumé de commande -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Colonne gauche: Articles du panier -->
+            <div class="lg:col-span-2">
+                <div id="cart-items" class="bg-white rounded-lg shadow">
+                    <!-- Les articles seront affichés dynamiquement par JavaScript -->
+                </div>
+                <!-- Message quand le panier est vide -->
+                <div id="empty-cart" class="bg-white rounded-lg shadow p-12 text-center hidden">
+                    <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 8m10 0l2-8m0 0h3.6"></path>
+                    </svg>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Panier Vide</h3>
+                    <p class="text-gray-600 mb-6">Commencez vos achats en explorant nos sièges premium</p>
+                    <a href="produits.html" class="inline-block text-white px-6 py-2 rounded-lg transition" style="background-color: #163c61">
+                        Voir les Produits
+                    </a>
+                </div>
+            </div>
+
+            <!-- Colonne droite: Résumé du panier -->
+            <div class="h-fit">
+                <!-- Panneau résumé (sticky) -->
+                <div class="bg-white rounded-lg shadow p-6 sticky top-24">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Résumé de Commande</h2>
+                    
+                    <!-- Détails du calcul des prix -->
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Sous-total:</span>
+                            <span id="subtotal">0 €</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Livraison:</span>
+                            <span id="shipping">Gratuit</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>TVA (20%):</span>
+                            <span id="tax">0 €</span>
+                        </div>
+                        <!-- Ligne de séparation -->
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-xl font-bold text-gray-900">
+                                <span>Total:</span>
+                                <span id="total">0 €</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloc acceptation conditions RGPD -->
+                    <div class="mb-6 p-4 rounded-lg border" style="background-color: rgba(22, 60, 97, 0.05); border-color: #163c61">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="rgpd-consent" class="mt-1">
+                            <span class="text-sm text-gray-700">
+                                J'accepte les <a href="conditions-utilisation.html" class="hover:underline" style="color: #163c61">conditions d'utilisation</a> et la <a href="politique-confidentialite.html" class="hover:underline" style="color: #163c61">politique de confidentialité</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- FORMULAIRE DE FACTURATION -->
+                    <div class="mb-6 p-4 rounded-lg border" style="border-color: #163c61; background-color: rgba(22, 60, 97, 0.02)">
+                        <h3 class="font-bold text-gray-900 mb-4">Informations de Facturation</h3>
+                        
+                        <!-- Nom -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Nom <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="billing-lastname" placeholder="Votre nom" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none text-gray-900" required>
+                        </div>
+
+                        <!-- Prénom -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Prénom <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="billing-firstname" placeholder="Votre prénom" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none text-gray-900" required>
+                        </div>
+
+                        <!-- Entreprise -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Entreprise
+                            </label>
+                            <input type="text" id="billing-company" placeholder="Votre entreprise (optionnel)" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none text-gray-900">
+                        </div>
+
+                        <!-- Adresse -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Adresse <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="billing-address" placeholder="Votre adresse complète" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none text-gray-900" required>
+                        </div>
+
+                        <!-- Téléphone -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Téléphone <span class="text-red-500">*</span>
+                            </label>
+                            <input type="tel" id="billing-phone" placeholder="Votre numéro de téléphone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none text-gray-900" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Email <span class="text-red-500">*</span>
+                            </label>
+                            <input type="email" id="billing-email" placeholder="Votre adresse email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none text-gray-900" required>
+                        </div>
+
+                        <!-- Message d'erreur -->
+                        <div id="form-error" class="hidden mt-3 p-3 rounded-lg bg-red-100 border border-red-300 text-red-700 text-sm"></div>
+                    </div>
+
+                    <!-- Bouton de paiement -->
+                    <button onclick="checkout()" class="w-full text-white font-bold py-3 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed" style="background-color: #163c61" id="checkout-btn" disabled>
+                        Procéder au Paiement
+                    </button>
+
+                    <!-- Lien retour aux produits -->
+                    <a href="produits.html" class="block text-center mt-4 font-semibold transition hover:opacity-75" style="color: #163c61">
+                        Continuer les achats
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER (Pied de page)
+         ============================================================ -->
+    <!-- Contient 4 colonnes: A propos, Navigation, Legal, Contact -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4 mt-16">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h4 class="font-bold text-white mb-4">Plane & Terre</h4>
+                <p class="text-sm">Les meilleurs sièges d'avion pour votre confort</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Navigation</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="index.html" class="hover:text-white transition">Accueil</a></li>
+                    <li><a href="produits.html" class="hover:text-white transition">Produits</a></li>
+                    <li><a href="panier.html" class="hover:text-white transition">Panier</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Légal</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="politique-confidentialite.html" class="hover:text-white transition">Politique de Confidentialité</a></li>
+                    <li><a href="conditions-utilisation.html" class="hover:text-white transition">Conditions d'Utilisation</a></li>
+                    <li><a href="mentions-legales.html" class="hover:text-white transition">Mentions Légales</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Contact</h4>
+                <ul class="text-sm space-y-2">
+                    <li>Email: info@planeeterre.com</li>
+                    <li>Tél: +33 1 23 45 67 89</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8">
+            <p class="text-center text-sm">&copy; 2026 Plane & Terre. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         INITIALISATION ET SCRIPTS
+         ============================================================ -->
+    <!-- Charge le script principal et initialise l'affichage du panier -->
+    <script src="script.js"></script>
+    <script>
+        // Initialise l'affichage du panier au chargement de la page
+        document.addEventListener('DOMContentLoaded', displayCart);
+    </script>
+</body>
+</html>

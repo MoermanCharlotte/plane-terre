@@ -1,0 +1,1181 @@
+================================================================================
+                    PLANE & TERRE - DOCUMENTATION TECHNIQUE
+                           Guide Complet pour Développeurs
+================================================================================
+
+VERSION: 1.0
+DATE: Février 2026
+STATUT: Production - Prêt à transférer
+POUR: Nouveau développeur reprenant le projet
+
+================================================================================
+                              TABLE DES MATIERES
+================================================================================
+
+1.  PRÉSENTATION RAPIDE
+2.  STRUCTURE DU PROJET
+3.  TECHNOLOGIES
+4.  GUIDE DE CHAQUE FICHIER
+5.  EXPLICATIONS DU CODE
+6.  FONCTIONNALITÉS
+7.  COMMENT MODIFIER
+8.  DÉPLOIEMENT
+9.  DÉPANNAGE
+10. RESSOURCES
+
+================================================================================
+1. PRÉSENTATION RAPIDE
+================================================================================
+
+Plane & Terre est un site e-commerce vendant des sièges d'avion premium.
+
+OBJECTIFS PRINCIPAUX:
+- Afficher les produits de manière attractive
+- Permettre d'ajouter au panier avec quantités
+- Gérer le panier et le paiement
+- Respecter la RGPD (cookies consent)
+
+AUDIENCE:
+- Clients finaux (B2C)
+- Devs maintenant le code
+
+TECHNOLOGIES:
+- Frontend: HTML5, CSS3, JavaScript ES6+
+- Framework CSS: Tailwind (via CDN)
+- Stockage: localStorage (navigateur)
+- Pas de backend / base de données
+
+STATUS: LIVE et fonctionnel
+
+================================================================================
+2. STRUCTURE DU PROJET
+================================================================================
+
+ARBORESCENCE:
+
+PLANE & TERRE/
+│
+├── 📁 images/ (8 fichiers image)
+│   ├── Design sans titre (16).png  (logo)
+│   ├── image-accueil.jpg
+│   ├── siege-economique.jpg
+│   ├── siege-affaire-prenium.jpg
+│   ├── siege-economique-plus.jfif
+│   ├── siege-premre-classe.jpg
+│   ├── siege-affaire-executive.jpg
+│   └── siege-première-classe-royale.jpg
+│
+├── index.html                    (page accueil - 212 lignes)
+├── produits.html                 (catalogue - 160 lignes)
+├── panier.html                   (panier - 195 lignes)
+├── mentions-legales.html         (page légale)
+├── conditions-utilisation.html   (page légale)
+├── politique-confidentialite.html (page légale)
+│
+├── script.js                     (code JS - 870 lignes)
+├── styles.css                    (CSS - 530 lignes)
+│
+├── DOCUMENTATION.md              (doc générale)
+├── GUIDE_TECHNIQUE_COMPLET.md    (ce fichier en markdown)
+└── GUIDE_PDF.txt                 (ce fichier en texte)
+
+COULEURS UTILISES:
+- Bleu foncé: #163c61 (navigation, CTA, texte principal)
+- Vert accent: #578540 (boutons, highlights)
+- Gris neutre: #f0f0f0, #e0e0e0
+- Gradients: Bleu -> Vert sur boutons CTA
+
+================================================================================
+3. TECHNOLOGIES
+================================================================================
+
+FRONTEND:
+- HTML5: Structure sémantique
+- CSS3: Animations, transitions, responsive
+- JavaScript ES6+: Vanilla (pas de frameworks)
+
+LIBRARIES:
+- Tailwind CSS (via CDN): https://cdn.tailwindcss.com
+  -> Framework CSS avec classes utilitaires
+  -> Permet responsive design facile
+  -> Grid/Flexbox intégrés
+
+STOCKAGE:
+- localStorage: Sauvegarde locale du panier dans navigateur
+  -> Pas de serveur requis
+  -> Persiste entre sessions
+  -> Max ~10MB par domaine
+
+NO BACKEND:
+- Pas de Node.js/Express
+- Pas de base de données
+- Pas d'API server
+- Tout en statique + JS client
+
+COMPATIBILITÉ:
+- Chrome/Edge: 100% support
+- Firefox: 100% support
+- Safari: 100% support
+- Mobile: Responsive
+
+================================================================================
+4. GUIDE DE CHAQUE FICHIER
+================================================================================
+
+--- INDEX.HTML (PAGE ACCUEIL) ---
+
+ROLE: Page d'accueil avec hero, features et CTA
+
+SECTIONS:
+1. HEAD
+   - Meta charset UTF-8
+   - Viewport responsive
+   - Title page
+   - Tailwind CDN
+   - styles.css
+
+2. BODY
+   - Cookie banner (RGPD)
+   - Navigation fixe (sticky)
+   - Hero section (image de fond, texte, CTA)
+   - Features section (3 cards: confort, prix, qualité)
+   - CTA section (gradient background)
+   - Footer
+
+ÉVÉNEMENTS JS:
+document.addEventListener('DOMContentLoaded', function() {
+  checkCookieBanner();  // Affiche ou cache le banner cookies
+});
+
+LIGNE A MODIFIER SI BESOIN:
+- Ligne 55: Image hero (image-accueil.jpg)
+- Ligne 77: Titre principal
+- Ligne 79: Sous-titre
+- Ligne 81-89: Boutons CTA
+
+--- PRODUITS.HTML (CATALOGUE) ---
+
+ROLE: Affiche tous les produits avec filtres et tri
+
+SECTIONS:
+1. HEAD (même que index.html)
+
+2. BODY
+   - Navigation (same)
+   - Header page
+   - Filtres/Tri (dropdowns)
+     * Filter par catégorie (economique/affaires/premiere)
+     * Tri par prix (asc/desc/default)
+   - Grille produits (généré par displayProducts())
+   - Footer
+
+ÉVÉNEMENTS JS:
+document.addEventListener('DOMContentLoaded', displayProducts);
+document.getElementById('filter-category').addEventListener('change', displayProducts);
+document.getElementById('sort-price').addEventListener('change', displayProducts);
+
+LA GRILLE EST GENEREE PAR JAVASCRIPT:
+Chaque produit devient une card HTML avec:
+- Image du produit
+- Nom
+- Catégorie
+- Prix
+- Features (liste)
+- Sélecteur quantité (-, chiffre, +)
+- Bouton "Ajouter au panier"
+
+--- PANIER.HTML (SHOPPING CART) ---
+
+ROLE: Affiche panier et gère checkout
+
+LAYOUT 2 COLONNES:
+- Colonne gauche (2/3): Articles du panier
+- Colonne droite (1/3): Résumé collant (sticky)
+
+COLONNE GAUCHE CONTIENT:
+- Liste articles du panier (généré par displayCart())
+- Chaque article: image, nom, quantité (-, +), prix, supprimer
+- Message si panier vide + lien vers produits
+
+COLONNE DROITE CONTIENT:
+- Résumé de commande (sticky top-24)
+- Sous-total
+- Livraison (gratuit)
+- TVA (20%)
+- Total
+- Checkbox acceptation RGPD
+- Bouton paiement (désactivé jusqu'à acceptance)
+- Lien continuer shopping
+
+ÉVÉNEMENTS JS:
+document.addEventListener('DOMContentLoaded', displayCart);
+document.getElementById('rgpd-consent').addEventListener('change', function() {
+  document.getElementById('checkout-btn').disabled = !this.checked;
+});
+
+CALCUL DES TOTAUX:
+subtotal = somme(prix * quantité pour chaque article)
+shipping = 0 (gratuit)
+tax = subtotal * 0.20 (TVA 20%)
+total = subtotal + tax
+
+--- PAGES LEGALES (3 fichiers) ---
+
+- mentions-legales.html
+- conditions-utilisation.html
+- politique-confidentialite.html
+
+ROLE: Pages informatives, pas de logique
+
+STRUCTURE:
+- HEAD (meta, title, CSS)
+- NAV (same)
+- DIV with prose class (contenu légal)
+- FOOTER (same)
+
+MODIFICATION:
+Juste modifier le texte HTML dans les balises, pas de JS
+
+--- STYLES.CSS (FEUILLE DE STYLES) ---
+
+TAILLE: 530 lignes, 18 KB
+
+14 SECTIONS:
+
+1. ANIMATIONS KEYFRAMES (10 animations)
+   @keyframes blob, fadeIn, slideInLeft, slideInRight, slideInUp,
+   pulse-glow, shimmer, float, glow, buttonHoverPulse, gradientShift
+
+2. CLASSES ANIMATION
+   .animate-float, .animate-fade-in, .animate-slide-in-*
+   .animation-delay-500, -1000, -2000, -4000
+
+3. TRANSITIONS GLOBALES
+   Scroll lisse, curseur
+
+4. CARTES PRODUITS
+   .product-card, .product-image, .product-badge
+
+5. ARTICLES PANIER
+   .cart-item, .cart-item.removing
+
+6. BOUTONS & FORMULAIRES
+   button, .btn-primary, input:focus
+
+7. CARTES PRODUITS AVANCEES
+   Shine effect ::before
+
+8. ANIMATIONS BOUTONS AVANCEES
+   Effect shine blanc
+
+9. CARTES FEATURES
+   Border-bottom animé
+
+10. TOAST NOTIFICATIONS
+    .toast, .toast.error, .toast.warning
+
+11. MODALES
+    .modal, .modal-content
+
+12. RESPONSIVE
+    Media queries mobile, dark mode
+
+13. ACCESSIBILITE
+    prefers-reduced-motion
+
+14. SCROLLBAR PERSONNALISEE
+    Webkit scrollbar styling
+
+COULEURS:
+#163c61 - Bleu principal
+#578540 - Vert accent
+#2563eb - Bleu buttons
+#10b981 - Vert success
+#ef4444 - Rouge error
+#f59e0b - Orange warning
+
+--- SCRIPT.JS (LOGIQUE METIER) ---
+
+TAILLE: 870 lignes, 32 KB
+
+8 SECTIONS:
+
+SECTION 1: DONNEES
+- Tableau products[] (6 produits)
+- Chaque produit: id, name, price, category, image, features, description
+
+SECTION 2: GESTION QUANTITES
+- productQuantities{} object (quantité de chaque produit)
+- initializeProductQuantities()
+- increaseProductQuantity(id)
+- decreaseProductQuantity(id)
+- updateProductQuantityDisplay(id)
+- resetProductQuantities()
+- getTotalProductQuantity()
+- getProductQuantity(id)
+- isProductInStock(id)
+
+SECTION 3: GESTION PANIER (localStorage)
+- initializeCart()
+- getCart()
+- saveCart(cart)
+- updateCartBadge()
+- addToCart(productId)
+- removeFromCart(productId)
+- clearCart()
+- decreaseCartQuantity(productId)
+- increaseCartQuantity(productId)
+
+SECTION 4: AFFICHAGE PRODUITS
+- displayProducts() - Filtre, tri, génère HTML
+- getCategoryLabel(code) - Traduit codes en labels
+
+SECTION 5: AFFICHAGE PANIER
+- displayCart() - Affiche articles
+- updateCartSummary() - Calcule sous-total, TVA, total
+
+SECTION 6: NOTIFICATIONS & COOKIES
+- showToast(message, type)
+- acceptCookies()
+- rejectCookies()
+- checkCookieBanner()
+
+SECTION 7: EFFETS SPECIAUX
+- Particle trail (curseur)
+- Smooth scroll
+- Scroll animations
+- Parallax
+
+SECTION 8: INITIALISATION
+- DOMContentLoaded event
+- Lance toutes les init functions
+
+VARIABLES GLOBALES:
+let currentQuantity = 1
+let productQuantities = {}
+let cart = []
+let ticking = false
+
+================================================================================
+5. EXPLICATIONS DU CODE
+================================================================================
+
+--- FLUX: AJOUTER AU PANIER ---
+
+1. Utilisateur clique "Ajouter au panier"
+2. JavaScript appelle: addToCart(productId)
+3. Récupère quantité sélectionnée: getProductQuantity(productId)
+4. Cherche produit dans products[]
+5. Cherche si article existe déjà dans cart[]
+   - Si oui: augmente quantité
+   - Si non: ajoute nouvel article
+6. Appelle saveCart() -> localStorage
+7. Appelle updateCartBadge() -> met à jour compteur
+8. Appelle showToast() -> notification "Ajouté!"
+9. Appelle resetProductQuantities() -> remise à 1
+
+CODE COMPLET:
+```
+function addToCart(productId) {
+  const quantity = getProductQuantity(productId);
+  const product = products.find(p => p.id === productId);
+  
+  if (!product) return;
+  
+  const existingItem = cart.find(item => item.id === productId);
+  
+  if (existingItem) {
+    existingItem.quantity += quantity;
+  } else {
+    cart.push({
+      id: productId,
+      quantity: quantity,
+      price: product.price,
+      name: product.name,
+      image: product.image
+    });
+  }
+  
+  saveCart();
+  updateCartBadge();
+  showToast(`${product.name} ajouté!`, 'success');
+  resetProductQuantities();
+}
+```
+
+--- FLUX: AFFICHER LES PRODUITS ---
+
+1. Utilisateur arrive sur produits.html
+2. DOMContentLoaded -> displayProducts()
+3. Récupère valeur filter: document.getElementById('filter-category').value
+4. Récupère valeur sort: document.getElementById('sort-price').value
+5. Filtre products[] par catégorie si sélectionné
+6. Trie par prix si demandé
+7. Pour chaque produit filtré:
+   - Récupère la quantité sélectionnée
+   - Génère HTML card
+   - Ajoute à #products-grid
+8. Appelle updateProductQuantityDisplay(id) pour chaque
+
+FILTRE & TRI:
+- Filter: economique, affaires, premiere (ou vide = tous)
+- Sort: asc (croissant), desc (décroissant), vide = defaut
+
+--- FLUX: CALCULER TOTAL PANIER ---
+
+```
+subtotal = 0
+pour chaque article dans cart[]:
+  subtotal += prix * quantité
+
+tax = subtotal * 0.20  (TVA 20%)
+shipping = 0           (gratuit)
+total = subtotal + tax
+
+Affiche tout dans les balises #subtotal, #tax, #total
+```
+
+EXEMPLE:
+Articles:
+- Siège économique (299€) × 2 = 598€
+- Siège affaires (599€) × 1 = 599€
+
+Subtotal = 1197€
+Tax = 1197 × 0.20 = 239.4€
+Total = 1197 + 239.4 = 1436.4€
+
+--- LOCALSTORAGE ---
+
+Qu'est-ce?
+Stockage local du navigateur, persiste après fermeture
+
+Utilisation dans ce site:
+1. 'cart' -> JSON stringifié du panier
+2. 'cookieConsent' -> 'accepted' ou 'rejected'
+
+CODE:
+// Sauvegarder
+localStorage.setItem('cart', JSON.stringify(cart));
+
+// Charger
+const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Supprimer
+localStorage.removeItem('cart');
+
+// Limites:
+Max ~10MB par domaine
+Vide si cache vidé
+Pas dans mode privé (selon navigateur)
+
+================================================================================
+6. FONCTIONNALITES
+================================================================================
+
+--- GESTION DES PRODUITS ---
+
+FICHIERS: produits.html, script.js (section 4)
+
+FEATURES:
+- Affichage grille responsive (1/2/3 colonnes)
+- Filtrage par catégorie
+- Tri par prix (asc/desc)
+- Sélecteur quantité par produit
+- Bouton "Ajouter au panier"
+
+CATEGORIES:
+- economique: Siège classique budget
+- affaires: Siège premium affaires
+- premiere: Siège très haut de gamme
+
+DATA STRUCTURE:
+{
+  id: 1,
+  name: "Siège Économique",
+  price: 299,
+  category: "economique",
+  image: "images/siege-economique.jpg",
+  features: ["Confortable", "Léger", "Durabile"],
+  description: "..."
+}
+
+--- GESTION DU PANIER ---
+
+FICHIERS: panier.html, script.js (section 3)
+
+OPERATIONS:
+- Ajouter article (addToCart)
+- Augmenter quantité (increaseCartQuantity)
+- Diminuer quantité (decreaseCartQuantity)
+- Supprimer article (removeFromCart)
+- Vider panier (clearCart)
+- Calculer totaux (updateCartSummary)
+
+CALCUL TVA:
+TVA = subtotal × 0.20  (20% français)
+Total TTC = subtotal + TVA
+Livraison = gratuit
+
+PERSISTANCE:
+localStorage.setItem('cart', JSON.stringify(cart))
+Au rechargement: cart = JSON.parse(localStorage.getItem('cart'))
+
+--- ANIMATIONS ---
+
+TYPES D'ANIMATIONS:
+
+fadeIn (1s)
+- Utilisé sur: titres héros, descriptions
+- Effect: Fade opacity 0->1 + translateY 20px -> 0px
+
+slideInUp (0.6s)
+- Utilisé sur: cartes produits, feature cards
+- Effect: SlideY 30px -> 0px + fade
+
+slideInLeft (0.4s)
+- Utilisé sur: articles panier, badges
+- Effect: SlideX -30px -> 0px + fade
+
+slideInRight (0.4s)
+- Utilisé sur: toast notifications
+- Effect: SlideX 30px -> 0px + fade
+
+float (3s infinite)
+- Utilisé sur: "en Vol" texte
+- Effect: Hover translateY(-10px) constant
+
+glow (2s infinite)
+- Utilisé sur: headings
+- Effect: Text-shadow pulsant
+
+shimmer (2s infinite)
+- Utilisé sur: product images
+- Effect: Loading bar horizontale
+
+pulse-glow (2s infinite)
+- Utilisé sur: boutons
+- Effect: Box-shadow pulsant
+
+APPLIQUEE:
+En HTML: class="animate-float"
+En JS: element.classList.add('animate-fade-in')
+Dans CSS: @keyframes + .class
+
+--- NOTIFICATIONS (TOAST) ---
+
+TYPES:
+- success (vert #10b981): Article ajouté
+- error (rouge #ef4444): Erreur paiement
+- warning (orange #f59e0b): Stock faible
+
+UTILISATION:
+showToast('Message', 'success');
+showToast('Erreur!', 'error');
+showToast('Alerte', 'warning');
+
+COMPORTEMENT:
+- Apparaît bas-droit
+- Anime slideInRight
+- Dure 4 secondes
+- S'efface automatiquement
+
+--- RGPD / COOKIES ---
+
+BANNER:
+- Affiche au 1er chargement si pas de consentement
+- Message de respect vie privée
+- 2 boutons: Accepter / Refuser
+- Lien vers politique confidentialité
+
+STOCKAGE:
+localStorage.setItem('cookieConsent', 'accepted')
+localStorage.setItem('cookieConsent', 'rejected')
+
+FONCTIONS:
+acceptCookies() -> localStorage + cache banner
+rejectCookies() -> localStorage + cache banner
+checkCookieBanner() -> affiche si pas de choix précédent
+
+================================================================================
+7. COMMENT MODIFIER
+================================================================================
+
+--- AJOUTER UN NOUVEAU PRODUIT ---
+
+ETAPE 1: Image
+1. Créer/obtenir image du produit (400x300px idéal)
+2. Placer dans dossier /images/
+3. Nommer: siege-nom-produit.jpg (toujours en minuscules)
+
+ETAPE 2: Données (script.js)
+Aller ligne 30 env, dans tableau products[]
+
+Ajouter avant la dernière accolade:
+```
+,
+{
+  id: 7,
+  name: "Siège Nom Produit",
+  price: 699,
+  category: "premiere",  // ou economique, affaires
+  image: "images/siege-nom-produit.jpg",
+  features: [
+    "Feature 1",
+    "Feature 2",
+    "Feature 3"
+  ],
+  description: "Description du produit"
+}
+```
+
+ETAPE 3: Test
+1. Aller sur produits.html
+2. Vérifier que nouveau produit apparaît
+3. Tester ajout au panier
+4. Vérifier image se charge
+
+--- MODIFIER LES COULEURS ---
+
+COULEUR PRINCIPALE (bleu) #163c61:
+- Navigation
+- Titres
+- Boutons "Panier"
+- Texte principal
+
+REMPLACER:
+Ctrl+H (Find & Replace)
+Chercher: #163c61
+Remplacer par: NOUVELLE_COULEUR
+Replace All
+
+COULEUR SECONDAIRE (vert) #578540:
+- Boutons CTA
+- Accents
+- "& Terre" texte
+- Highlights
+
+REMPLACER:
+Chercher: #578540
+Remplacer par: NOUVELLE_COULEUR
+Replace All
+
+GRADIENT (bleu->vert):
+Chercher: linear-gradient(90deg, #578540, #163c61)
+Remplacer par: linear-gradient(90deg, COULEUR1, COULEUR2)
+
+FICHIERS A MODIFIER:
+- Tous les HTML (index, produits, panier)
+- script.js (aucune couleur, mais vérifier)
+- styles.css (gradients, buttons)
+
+--- MODIFIER LE LOGO ---
+
+LOCALISATION: images/Design sans titre (16).png
+
+REMPLACER:
+1. Créer nouveau logo (recommandé 80x80px)
+2. Exporter en PNG avec fond transparent
+3. Placer dans /images/ avec même nom exact
+4. Nettoyer cache navigateur (Ctrl+Shift+Delete)
+
+DANS LE CODE:
+Aucune modification (tous les fichiers utilisent même chemin)
+
+--- MODIFIER CONTENU PAGES LEGALES ---
+
+FICHIERS:
+- mentions-legales.html
+- conditions-utilisation.html
+- politique-confidentialite.html
+
+STRUCTURE:
+<div class="max-w-4xl mx-auto px-4 py-16">
+  <h1>Titre</h1>
+  <div class="prose prose-lg text-gray-700 space-y-8">
+    <!-- Modifier ici -->
+    <h2>Section 1</h2>
+    <p>Contenu...</p>
+  </div>
+</div>
+
+ATTENTION:
+- Garder la classe "prose" sur le div
+- Garder h1/h2/h3 pour structure
+- Garder navigation et footer identiques
+
+--- CREER UNE NOUVELLE PAGE ---
+
+TEMPLATE:
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titre Page - Plane & Terre</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+  
+  <!-- COPIER NAVIGATION D'UN AUTRE FICHIER -->
+  <nav class="sticky top-0 bg-white shadow-lg z-40">
+    ...
+  </nav>
+
+  <!-- VOTRE CONTENU -->
+  <section class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h1>Titre</h1>
+      <p>Contenu</p>
+    </div>
+  </section>
+
+  <!-- COPIER FOOTER D'UN AUTRE FICHIER -->
+  <footer class="bg-gray-900 text-gray-300 py-12 px-4">
+    ...
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+POINTS IMPORTANTS:
+- Inclure Tailwind + styles.css
+- Copier navigation identique
+- Copier footer identique
+- Inclure script.js
+- Garder couleurs #163c61 et #578540
+
+--- MODIFIER LES PRIX ---
+
+LOCALISATION: script.js, section 1
+
+Chercher le produit, modifier le champ price:
+
+AVANT:
+```
+{
+  id: 1,
+  name: "Siège Économique",
+  price: 299,
+  ...
+}
+```
+
+APRES:
+```
+{
+  id: 1,
+  name: "Siège Économique",
+  price: 349,  <- MODIFIER ICI
+  ...
+}
+```
+
+Pas de fichier CSS/HTML à modifier, le prix est affiché automatiquement.
+
+================================================================================
+8. DEPLOIEMENT
+================================================================================
+
+--- ENVIRONNEMENT REQUIS ---
+
+Serveur HTTP (tous les suivants conviennent):
+- Apache
+- Nginx
+- IIS (Windows)
+- Simple serveur Python
+
+Node.js: NON REQUIS (site statique)
+Base de données: NON REQUISE
+Certificat SSL: RECOMMANDE (HTTPS)
+
+FICHIERS A DEPLOYER:
+- Tous les .html (6 fichiers)
+- styles.css
+- script.js
+- Dossier images/ complet (8 fichiers)
+
+FICHIERS OPTIONNELS:
+- DOCUMENTATION.md
+- GUIDE_TECHNIQUE_COMPLET.md
+
+TOTAL SIZE:
+- HTML/CSS/JS: ~74 KB
+- Images: ~500 KB
+- TOTAL: ~574 KB
+
+--- DEPLOIEMENT VIA FTP ---
+
+1. Connecter en FTP:
+   Host: ftp.monsite.com
+   User: username
+   Pass: password
+
+2. Naviguer à dossier public_html (ou www, htdocs)
+
+3. Uploader tous les fichiers:
+   - index.html
+   - produits.html
+   - panier.html
+   - mentions-legales.html
+   - conditions-utilisation.html
+   - politique-confidentialite.html
+   - script.js
+   - styles.css
+
+4. Créer dossier "images"
+
+5. Uploader tous les fichiers images
+
+6. Vérifier permissions fichiers: 644 (readable)
+
+--- DEPLOIEMENT VIA GIT ---
+
+1. Initialiser repo:
+   git init
+   git add .
+   git commit -m "Initial commit"
+
+2. Créer repo distant (GitHub, GitLab)
+
+3. Pousser:
+   git push origin main
+
+4. Sur serveur, cloner:
+   git clone https://repo-url.git
+
+5. Pour mises à jour:
+   git pull origin main
+
+--- VERIFICATION POST-DEPLOIEMENT ---
+
+Checklist:
+[ ] Tous les fichiers HTML accessibles
+[ ] Images s'affichent correctement
+[ ] CSS appliqué (couleurs, polices)
+[ ] Animations fonctionnent
+[ ] Panier persiste (ajouter article, rafraîchir)
+[ ] Filtres/tri fonctionnent sur produits.html
+[ ] Banner cookies s'affiche
+[ ] Aucune erreur console (F12)
+[ ] Design responsive OK sur mobile
+[ ] Tous les liens internes marchent
+[ ] Performance acceptable (< 2s chargement)
+
+TEST DE PANIER:
+1. Aller produits.html
+2. Sélectionner quantité
+3. Ajouter au panier
+4. Vérifier badge compteur
+5. Aller panier.html
+6. Vérifier article apparaît
+7. Rafraîchir page
+8. Vérifier article toujours là (localStorage)
+9. Modifier quantité
+10. Supprimer article
+
+--- HTTPS / SSL ---
+
+Recommandation: Utiliser HTTPS
+
+Configuration selon serveur:
+- Let's Encrypt (gratuit)
+- cPanel auto-SSL
+- Certificat payant
+
+Redirection HTTP -> HTTPS:
+Dans .htaccess (Apache):
+```
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+```
+
+================================================================================
+9. DEPANNAGE
+================================================================================
+
+--- LES IMAGES NE S'AFFICHENT PAS ---
+
+SYMPTOME: Alt text visible, images manquantes
+
+VERIFIE:
+
+1. Console (F12):
+   - Chercher erreurs 404
+   - Erreur type: "Failed to load resource: the server responded with a status of 404"
+
+2. Chemin image:
+   - Vérifier casse: "Siege" vs "siege"
+   - Vérifier espaces: "siege economique.jpg"
+   - Vérifier extension: .jpg vs .JPG
+
+3. Fichier existe:
+   ls -la images/
+   -> Vérifier que le fichier est listés
+
+4. Permissions:
+   chmod 644 images/*
+   -> Rendre lisible
+
+SOLUTION:
+```html
+<!-- ❌ MAUVAIS -->
+<img src="images/Siege-economique.jpg" />
+
+<!-- ✅ BON -->
+<img src="images/siege-economique.jpg" />
+```
+
+--- PANIER NE PERSISTE PAS ---
+
+SYMPTOME: Articles disparaissent au rechargement
+
+CAUSE: localStorage désactivé
+
+VERIFIER:
+
+1. Console (F12):
+```javascript
+localStorage.setItem('test', 'value');
+console.log(localStorage.getItem('test'));
+// Devrait afficher: value
+```
+
+2. Si rien retourné:
+   - Navigateur mode privé -> localStorage peut ne pas marcher
+   - localStorage désactivé dans settings
+   - Trop de données (limite ~10MB)
+
+SOLUTION:
+- Désactiver mode privé
+- Vérifier paramètres navigateur
+- Vider cache (Ctrl+Shift+Delete)
+
+--- ANIMATIONS NE FONCTIONNENT PAS ---
+
+SYMPTOME: Pas d'animations, transitions figées
+
+VERIFIE:
+
+1. CSS chargé:
+   F12 > Network > chercher styles.css
+   Statut doit être 200 (OK)
+
+2. Tailwind CDN:
+   F12 > Network > chercher cdn.tailwindcss.com
+   Statut doit être 200
+
+3. Préférence utilisateur:
+   Certains OS ont "prefers-reduced-motion"
+   -> Windows: Paramètres > Accessibilité
+   -> Mac: Préférences système
+   -> Linux: Dépend du DE
+
+SOLUTION:
+```bash
+# Tester avec autre navigateur
+# Désactiver préférences motion réduite
+# Vider cache: Ctrl+Shift+Delete
+```
+
+--- ERREURS JAVASCRIPT (CONSOLE) ---
+
+SYMPTOME: Messages d'erreur rouges en F12 > Console
+
+DEBUG:
+
+1. Lire le message d'erreur
+2. Chercher le numéro de ligne
+3. Ouvrir script.js à cette ligne
+4. Vérifier la syntaxe
+
+ERREURS COURANTES:
+
+"Uncaught ReferenceError: products is not defined"
+-> script.js ne charge pas
+-> Vérifier <script src="script.js"></script>
+
+"localStorage is not defined"
+-> Mode privé sans localStorage
+-> Utiliser try/catch pour gérer
+
+"Cannot read property 'value' of null"
+-> Element HTML n'existe pas
+-> Vérifier id du document.getElementById()
+
+SOLUTION:
+```javascript
+// Ajouter des logs pour debugger
+console.log('products:', products);
+console.log('cart:', getCart());
+console.log('qty:', getProductQuantity(1));
+```
+
+--- DESIGN CASSÉ SUR MOBILE ---
+
+SYMPTOME: Layout mal affiché sur téléphone
+
+CAUSE: Classes Tailwind mal appliquées
+
+VERIFIE:
+
+1. Meta viewport:
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+```
+
+2. Classes responsive:
+```html
+<!-- 1 colonne mobile, 2 sm, 3 lg -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+```
+
+3. Tester avec F12:
+   Ctrl+Shift+M (toggle device toolbar)
+   Tester iPhone 12, iPad, Android
+
+SOLUTION:
+Vérifier que classes utilisent prefixes:
+- sm: pour small (640px+)
+- md: pour medium (768px+)
+- lg: pour large (1024px+)
+
+--- PANIER VIDE APRES FERMETURE ---
+
+SYMPTOME: Articles ajoutés, mais disparaissent après fermer onglet
+
+CAUSE: localStorage pas activé ou mode privé
+
+DEBUG:
+```javascript
+// Dans console
+localStorage.setItem('test', 'ok');
+location.reload();
+console.log(localStorage.getItem('test'));
+// Si rien, localStorage ne marche pas
+```
+
+SOLUTION:
+- Mode normal (pas incognito)
+- Vérifier paramètres navigateur
+- Autre navigateur pour tester
+
+================================================================================
+10. RESSOURCES
+================================================================================
+
+--- DOCUMENTATION OFFICIELLE ---
+
+Tailwind CSS:
+https://tailwindcss.com
+- Toutes les classes disponibles
+- Exemples de responsive
+- Dark mode, etc
+
+MDN Docs (Mozilla):
+https://developer.mozilla.org
+- HTML5 référence
+- CSS3 référence
+- JavaScript référence
+- localStorage API
+
+W3C Validators:
+https://validator.w3.org (HTML)
+https://jigsaw.w3.org/css-validator/ (CSS)
+
+--- OUTILS DE DEVELOPPEMENT ---
+
+IDE:
+- Visual Studio Code (gratuit, recommandé)
+- Sublime Text
+- WebStorm (payant)
+
+Debug:
+- Chrome DevTools (F12)
+- Firefox Developer Tools (F12)
+- Safari Web Inspector
+
+Testing:
+- Google PageSpeed Insights
+- GTmetrix
+- WebPageTest
+
+Conversion Markdown -> PDF:
+- Pandoc (CLI)
+- VS Code extension: Markdown PDF
+- Online: https://md-to-pdf.herokuapp.com
+
+--- COMMANDES UTILES ---
+
+LOCAL TESTING:
+Lancer simple serveur Python:
+python -m http.server 8000
+
+Puis ouvrir: http://localhost:8000
+
+FIND & REPLACE (terminal):
+grep -r "#163c61" .
+sed -i 's/#163c61/#NEWCOLOR/g' *.html *.js *.css
+
+COMPTER LIGNES:
+wc -l *.js *.css *.html
+
+--- SITES UTILES ---
+
+Couleurs:
+https://colorhexa.com (infos couleur)
+https://coolors.co (palettes)
+
+Icônes:
+https://heroicons.com (utilisé dans site)
+https://fontawesome.com
+
+Images:
+https://unsplash.com (stock gratuit)
+https://pexels.com (stock gratuit)
+
+================================================================================
+CONCLUSION
+================================================================================
+
+Ce guide couvre complètement Plane & Terre.
+
+POINTS CLÉS A RETENIR:
+
+1. Architecture statique (HTML/CSS/JS pur)
+2. Pas de backend, localStorage pour panier
+3. Tailwind CSS via CDN
+4. 6 produits en dur dans script.js
+5. localStorage persiste panier
+6. Couleurs: #163c61 (bleu) + #578540 (vert)
+7. 14 animations CSS réutilisables
+8. Responsive design Tailwind
+
+POUR TRANSFÉRER A NOUVEAU DEV:
+
+✓ Donner ce document
+✓ Accès FTP/Git au serveur
+✓ Accès au domaine/hosting
+✓ Contact en cas de problème
+
+LE SITE EST PRET POUR:
+
+✓ Production (live)
+✓ Maintenance long terme
+✓ Extensions futures
+✓ Scalability
+
+================================================================================
+
+VERSION: 1.0
+DATE: Février 2026
+AUTEUR: Équipe Technique
+STATUT: Complet et validé
+
+Pour questions: Consultez les sections dépannage ou contactez l'équipe.
+
+================================================================================

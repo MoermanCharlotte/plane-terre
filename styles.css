@@ -1,0 +1,534 @@
+/* ============================================================
+   STYLESHEET PRINCIPAL - PLANE & TERRE
+   ============================================================
+   Ce fichier contient tous les styles personnalisés et animations
+   pour le site Plane & Terre, y compris:
+   - Animations CSS (@keyframes)
+   - Classes d'animations réutilisables
+   - Styles pour les cartes de produits
+   - Styles pour le panier
+   - Curseur personnalisé avec effet de particules
+   - Styles des boutons et des formulaires
+   - Styles du toast (notifications)
+   - Support du dark mode et de l'accessibilité
+   ============================================================ */
+
+/* ============================================================
+   SECTION 1: ANIMATIONS KEYFRAMES
+   ============================================================
+   Définit toutes les animations CSS utilisées dans le site */
+
+/* Animations */
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(87, 133, 64, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(87, 133, 64, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(87, 133, 64, 0.5), 0 0 10px rgba(22, 60, 97, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 10px rgba(87, 133, 64, 0.8), 0 0 20px rgba(22, 60, 97, 0.6);
+  }
+}
+
+@keyframes buttonHoverPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(87, 133, 64, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(87, 133, 64, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(87, 133, 64, 0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================================
+   SECTION 2: CLASSES D'ANIMATION RÉUTILISABLES
+   ============================================================
+   Classes CSS appliquant les animations @keyframes définies
+   Peuvent être combinées avec les délais d'animation */
+
+/* Classes d'animation */
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out;
+}
+
+.animation-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.animation-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   SECTION 3: TRANSITIONS ET COMPORTEMENT GLOBAL
+   ============================================================
+   Scroll lisse et configurations de curseur personnalise */
+
+/* Smooth transitions */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Curseur personnalise - masquer le curseur par defaut */
+html {
+  cursor: auto;
+}
+
+/* Exceptions pour les elements qui ont besoin du curseur standard */
+input, textarea, select {
+  cursor: auto !important;
+}
+
+/* ============================================================
+   SECTION 4: STYLES DES CARTES DE PRODUITS
+   ============================================================
+   Styles des cartes de produits avec animations au survol
+   Effet de shimmer sur les images en chargement */
+
+/* Product Card Styles */
+.product-card {
+  transition: all 0.3s ease;
+  animation: slideInUp 0.6s ease-out;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+.product-badge {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+/* ============================================================
+   SECTION 5: STYLES DES ARTICLES DU PANIER
+   ============================================================
+   Styles et animations pour les éléments du panier */
+
+/* Panier items animation */
+.cart-item {
+  animation: slideInLeft 0.4s ease-out;
+  transition: all 0.3s ease;
+}
+
+.cart-item.removing {
+  animation: slideInRight 0.3s ease-out forwards;
+  opacity: 0;
+}
+
+/* ============================================================
+   SECTION 6: STYLES DES BOUTONS ET FORMULAIRES
+   ============================================================
+   Animations au survol, etats actifs et effets de focus */
+
+/* Button animations */
+button {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Styles de focus pour les champs de formulaire */
+/* Input focus styles */
+input,
+select,
+textarea {
+  transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #578540;
+  box-shadow: 0 0 0 3px rgba(87, 133, 64, 0.1), 0 0 15px rgba(87, 133, 64, 0.2);
+}
+
+/* ============================================================
+   SECTION 7: CARTES PRODUITS AMÉLIORÉES
+   ============================================================
+   Cartes avec effets de reflet au survol (shine effect) */
+
+/* Product Cards with enhanced animations */
+.product-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: slideInUp 0.6s ease-out;
+  overflow: hidden;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.product-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-card:hover::before {
+  left: 100%;
+}
+
+/* ============================================================
+   SECTION 8: ANIMATIONS AVANCEES DES BOUTONS
+   ============================================================
+   Effet shine et transitions fluides sur les CTA */
+
+/* Button animations */
+button, a.cta-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+button::before, a.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+button:hover::before, a.cta-button:hover::before {
+  opacity: 1;
+}
+
+button:hover, a.cta-button:hover {
+  transform: scale(1.05) translateY(-2px);
+}
+
+button:active, a.cta-button:active {
+  transform: scale(0.98);
+}
+
+/* ============================================================
+   SECTION 9: STYLES DES CARTES DE FONCTIONNALITÉS
+   ============================================================
+   Cartes de features avec border-bottom animée au survol */
+
+/* Feature cards */
+.feature-card {
+  animation: slideInUp 0.6s ease-out;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #578540, #163c61);
+  transition: width 0.3s ease;
+}
+
+.feature-card:hover::after {
+  width: 100%;
+}
+
+/* Headings with glow effect */
+h1, h2, h3 {
+  transition: all 0.3s ease;
+}
+
+/* Links and interactive elements */
+a:not(.cta-button) {
+  position: relative;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ============================================================
+   SECTION 10: NOTIFICATIONS TOAST
+   ============================================================
+   Styles pour les notifications (succès, erreur, alerte) */
+
+/* Toast notification styles */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 16px 24px;
+  background: #10b981;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: slideInRight 0.4s ease-out, slideInRight 0.4s ease-out 3.6s reverse forwards;
+  z-index: 100;
+}
+
+.toast.error {
+  background: #ef4444;
+}
+
+.toast.warning {
+  background: #f59e0b;
+}
+
+/* ============================================================
+   SECTION 11: STYLES DES MODALES
+   ============================================================
+   Animations pour les boîtes de dialogue modales */
+
+/* Modal styles */
+.modal {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  animation: slideInUp 0.3s ease-out;
+}
+
+/* ============================================================
+   SECTION 12: RESPONSIVE ET MÉDIA QUERIES
+   ============================================================
+   Adaptations pour mobile et support du dark mode */
+
+/* Responsive animations */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .product-card {
+    margin-bottom: 1rem;
+  }
+
+  .animate-blob {
+    width: 200px !important;
+    height: 200px !important;
+  }
+}
+
+/* Support du dark mode */
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #111827;
+    color: #f3f4f6;
+  }
+}
+
+/* ============================================================
+   SECTION 13: ACCESSIBILITÉ
+   ============================================================
+   Support pour le mode motion réduite (prefers-reduced-motion) */
+
+/* Accessibility - reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Grid responsive */
+.grid {
+  gap: 2rem;
+}
+
+/* ============================================================
+   SECTION 14: SCROLLBAR PERSONNALISÉ
+   ============================================================
+   Style personnalisé de la barre de défilement Webkit */
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

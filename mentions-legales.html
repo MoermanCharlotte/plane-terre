@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ============================================================
+         METADONNEES ET CONFIGURATION
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentions Légales - Plane & Terre</title>
+    <!-- Framework CSS Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <!-- ============================================================
+         BARRE DE NAVIGATION PRINCIPAL
+         ============================================================ -->
+    <!-- Navigation fixe avec logo, menu et icône panier -->
+    <nav class="sticky top-0 bg-white shadow-lg z-40">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="h-20 w-20 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-white">
+                    <img src="images/Design sans titre (16).png" alt="Plane & Terre" class="h-20 w-20 object-contain">
+                </div>
+                <div class="hidden sm:flex flex-col">
+                    <div class="text-4xl font-black tracking-tight">
+                        <span style="color: #163c61">Plane</span>
+                        <span style="color: #578540" class="mx-1">&</span>
+                        <span style="color: #578540">Terre</span>
+                    </div>
+                    <div class="text-sm font-semibold tracking-widest uppercase" style="color: #163c61">Confort Aérien Premium</div>
+                </div>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="index.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Accueil</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="produits.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Produits</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="panier.html" class="relative transition hover:scale-110" style="color: #163c61">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 8m10 0l2-8m0 0h3.6"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         CONTENU PRINCIPAL
+         ============================================================ -->
+    <!-- Section pour les mentions légales -->
+    <div class="max-w-4xl mx-auto px-4 py-16">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">Mentions Légales</h1>
+
+        <div class="prose prose-lg text-gray-700 space-y-8">
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Identification de l'Entreprise</h2>
+                <p>
+                    <strong>Raison Sociale :</strong> Plane & Terre SARL<br>
+                    <strong>SIRET :</strong> 12 345 678 901234<br>
+                    <strong>SIREN :</strong> 123 456 789<br>
+                    <strong>Forme Juridique :</strong> Société à Responsabilité Limitée<br>
+                    <strong>Capital Social :</strong> 50 000 €<br>
+                    <strong>Siège Social :</strong> 123 Avenue du Vol, 75001 Paris, France<br>
+                    <strong>Adresse du Siège d'Exploitation :</strong> 123 Avenue du Vol, 75001 Paris, France
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Gérant et Responsable</h2>
+                <p>
+                    <strong>Gérant :</strong> Jean-Pierre Dupont<br>
+                    <strong>Responsable de Publication :</strong> Jean-Pierre Dupont<br>
+                    <strong>Email :</strong> <a href="mailto:contact@planeeterre.com" class="text-blue-600 hover:underline">contact@planeeterre.com</a>
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Hébergement du Site</h2>
+                <p>
+                    <strong>Hébergeur :</strong> Plane & Terre Hosting<br>
+                    <strong>Adresse :</strong> 123 Avenue du Vol, 75001 Paris, France<br>
+                    <strong>Email :</strong> <a href="mailto:hosting@planeeterre.com" class="text-blue-600 hover:underline">hosting@planeeterre.com</a>
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Domaines et Propriété Intellectuelle</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Domaine : planeeterre.com (propriété de Plane & Terre SARL)</li>
+                    <li>Tous les éléments du site sont protégés par le droit d'auteur</li>
+                    <li>Logo et marque « Plane & Terre » sont déposés</li>
+                    <li>Reproduction interdite sans autorisation écrite</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Coordonnées de Contact</h2>
+                <p>
+                    <strong>Email Principal :</strong> <a href="mailto:info@planeeterre.com" class="text-blue-600 hover:underline">info@planeeterre.com</a><br>
+                    <strong>Email Support :</strong> <a href="mailto:support@planeeterre.com" class="text-blue-600 hover:underline">support@planeeterre.com</a><br>
+                    <strong>Email Légal :</strong> <a href="mailto:legal@planeeterre.com" class="text-blue-600 hover:underline">legal@planeeterre.com</a><br>
+                    <strong>Email RGPD/DPO :</strong> <a href="mailto:dpo@planeeterre.com" class="text-blue-600 hover:underline">dpo@planeeterre.com</a><br>
+                    <strong>Téléphone :</strong> +33 1 23 45 67 89<br>
+                    <strong>Adresse :</strong> 123 Avenue du Vol, 75001 Paris, France
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">6. Conditions de Vente</h2>
+                <p>Les conditions générales de vente sont disponibles dans nos <a href="conditions-utilisation.html" class="text-blue-600 hover:underline">Conditions d'Utilisation</a>.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">7. Données Personnelles et RGPD</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Conformité complète avec le RGPD</li>
+                    <li>Délégué à la Protection des Données (DPO) : <a href="mailto:dpo@planeeterre.com" class="text-blue-600 hover:underline">dpo@planeeterre.com</a></li>
+                    <li>Consultez notre <a href="politique-confidentialite.html" class="text-blue-600 hover:underline">Politique de Confidentialité</a> complète</li>
+                    <li>Registre de conformité RGPD disponible sur demande</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">8. Données Comptables et Fiscales</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Régime Fiscal : Régime TVA normal</li>
+                    <li>Numéro TVA Intracom : FR123456789</li>
+                    <li>Comptable : Cabinet Audit France Consulting</li>
+                    <li>Banque : BNP Paribas, Agence 75001 Paris</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">9. Normes de Conformité</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Normes Aéronautiques :</strong> Tous nos produits respectent l'EASA (Agence Européenne de la Sécurité Aérienne)</li>
+                    <li><strong>Normes de Sécurité :</strong> Certifications TSA, DGAC</li>
+                    <li><strong>Certificats de Conformité :</strong> Disponibles sur demande</li>
+                    <li><strong>Assurance :</strong> Responsabilité civile auprès d'AXA</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">10. Service Client et Garantie</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Garantie légale : 2 ans (articles L211-7 et suivants du Code de la Consommation)</li>
+                    <li>Garantie commerciale optionnelle : jusqu'à 5 ans</li>
+                    <li>Service client disponible du lundi au vendredi, 9h-18h</li>
+                    <li>Délai de rétractation : 14 jours conformément à l'article L221-18 du Code de la Consommation</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">11. Droits de l'Auteur et Crédits</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Images :</strong> Libres de droit - Unsplash, Pexels, Pixabay</li>
+                    <li><strong>Icônes :</strong> Heroicons (MIT License)</li>
+                    <li><strong>Polices :</strong> Google Fonts (Open License)</li>
+                    <li><strong>Framework :</strong> Tailwind CSS (MIT License)</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">12. Limitation de Responsabilité</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Le site est fourni « en l'état »</li>
+                    <li>Plane & Terre décline toute responsabilité pour les erreurs ou omissions</li>
+                    <li>Responsabilité limitée au montant de votre achat</li>
+                    <li>Non responsable des pertes indirectes ou immatérielles</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">13. Cookies et Suivi</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Cookies de panier : Nécessaires au fonctionnement</li>
+                    <li>Cookies analytiques : Google Analytics (anonymisé)</li>
+                    <li>Cookies publicitaires : Aucun cookie tiers publicitaire</li>
+                    <li>Droit de refuser les cookies non essentiels</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">14. Accessibilité</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Site conforme aux normes WCAG 2.1 AA</li>
+                    <li>Compatible avec les lecteurs d'écran</li>
+                    <li>Navigation au clavier possible</li>
+                    <li>Pour signaler un problème d'accessibilité : <a href="mailto:accessibility@planeeterre.com" class="text-blue-600 hover:underline">accessibility@planeeterre.com</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">15. Droit Applicable et Compétence Juridictionnelle</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Droit applicable : Droit français</li>
+                    <li>Juridiction compétente : Tribunaux de Paris</li>
+                    <li>Loi française n° 2004-575 du 21 juin 2004 (Loi pour la Confiance dans l'Économie Numérique)</li>
+                    <li>Code de la Consommation français</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">16. Plaintes et Réclamations</h2>
+                <p>Pour toute plainte ou réclamation :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Contactez-nous à : <a href="mailto:complaints@planeeterre.com" class="text-blue-600 hover:underline">complaints@planeeterre.com</a></li>
+                    <li>Délai de réponse : 30 jours</li>
+                    <li>Plateforme de médiation : <a href="https://ec.europa.eu/consumers/odr/" target="_blank" class="text-blue-600 hover:underline">ec.europa.eu/consumers/odr/</a></li>
+                    <li>Conciliateur de la République de Paris</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">17. Mises à Jour de ces Mentions</h2>
+                <p>Ces mentions légales peuvent être modifiées à tout moment. La version actuelle sera toujours disponible sur cette page. Consultez cette page régulièrement pour rester informé des modifications.</p>
+            </section>
+        </div>
+
+        <div class="mt-12 space-y-6">
+            <div class="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                <h3 class="font-bold text-gray-900 mb-2">Informations de Conformité</h3>
+                <p class="text-sm text-gray-700">
+                    Plane & Terre SARL est une entreprise agréée par les autorités aéronautiques compétentes et conforme à toutes les réglementations applicables en matière de commerce électronique, de protection des données, et de vente à distance.
+                </p>
+            </div>
+
+            <div class="p-6 bg-green-50 rounded-lg border border-green-200">
+                <h3 class="font-bold text-gray-900 mb-2">Certificats et Accréditations</h3>
+                <ul class="text-sm text-gray-700 space-y-1">
+                    <li>✓ Certification ISO 9001:2015</li>
+                    <li>✓ Conformité EASA Part 23</li>
+                    <li>✓ Certification SSL/TLS</li>
+                    <li>✓ Membre de la Chambre de Commerce et d'Industrie de Paris</li>
+                </ul>
+            </div>
+
+            <div class="text-sm text-gray-600 text-center">
+                <p><strong>Dernière mise à jour :</strong> 24 février 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4 mt-16">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h4 class="font-bold text-white mb-4">Plane & Terre</h4>
+                <p class="text-sm">Les meilleurs sièges d'avion pour votre confort</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Navigation</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="index.html" class="hover:text-white transition">Accueil</a></li>
+                    <li><a href="produits.html" class="hover:text-white transition">Produits</a></li>
+                    <li><a href="panier.html" class="hover:text-white transition">Panier</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Légal</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="politique-confidentialite.html" class="hover:text-white transition">Politique de Confidentialité</a></li>
+                    <li><a href="conditions-utilisation.html" class="hover:text-white transition">Conditions d'Utilisation</a></li>
+                    <li><a href="mentions-legales.html" class="hover:text-white transition">Mentions Légales</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Contact</h4>
+                <ul class="text-sm space-y-2">
+                    <li>Email: info@planeeterre.com</li>
+                    <li>Tél: +33 1 23 45 67 89</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8">
+            <p class="text-center text-sm">&copy; 2026 Plane & Terre. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ============================================================
+         METADONNEES ET CONFIGURATION
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditions d'Utilisation - Plane & Terre</title>
+    <!-- Framework CSS Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <!-- ============================================================
+         BARRE DE NAVIGATION PRINCIPAL
+         ============================================================ -->
+    <!-- Navigation fixe avec logo, menu et icône panier -->
+    <nav class="sticky top-0 bg-white shadow-lg z-40">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="h-20 w-20 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-white">
+                    <img src="images/Design sans titre (16).png" alt="Plane & Terre" class="h-20 w-20 object-contain">
+                </div>
+                <div class="hidden sm:flex flex-col">
+                    <div class="text-4xl font-black tracking-tight">
+                        <span style="color: #163c61">Plane</span>
+                        <span style="color: #578540" class="mx-1">&</span>
+                        <span style="color: #578540">Terre</span>
+                    </div>
+                    <div class="text-sm font-semibold tracking-widest uppercase" style="color: #163c61">Confort Aérien Premium</div>
+                </div>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="index.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Accueil</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="produits.html" class="relative font-semibold transition hover:scale-105" style="color: #163c61">
+                    <span class="relative">Produits</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 ease-out hover:w-full" style="background: linear-gradient(90deg, #578540, #163c61)"></span>
+                </a>
+                <a href="panier.html" class="relative transition hover:scale-110" style="color: #163c61">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 8m10 0l2-8m0 0h3.6"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         CONTENU PRINCIPAL
+         ============================================================ -->
+    <!-- Section pour les conditions d'utilisation -->
+    <div class="max-w-4xl mx-auto px-4 py-16">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">Conditions d'Utilisation</h1>
+
+        <div class="prose prose-lg text-gray-700 space-y-8">
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Acceptation des Conditions</h2>
+                <p>En accédant et en utilisant le site web de Plane & Terre, vous acceptez d'être lié par les présentes conditions d'utilisation. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser notre site.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Description du Service</h2>
+                <p>Plane & Terre propose une plateforme de commerce électronique pour la vente de sièges d'avion premium. Nos services incluent :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Affichage de produits</li>
+                    <li>Gestion de panier</li>
+                    <li>Traitement de commandes</li>
+                    <li>Livraison et service client</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Conditions de Vente</h2>
+                <h3 class="text-xl font-semibold text-gray-800 mt-3 mb-2">3.1 Prix et Disponibilité</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Les prix sont affichés en euros (€) TTC</li>
+                    <li>Les prix peuvent être modifiés sans préavis</li>
+                    <li>Les produits sont soumis à disponibilité</li>
+                    <li>En cas de rupture de stock, nous vous informerons par email</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">3.2 Processus de Commande</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Vous devez être âgé d'au moins 18 ans pour passer commande</li>
+                    <li>Vous devez accepter les présentes conditions avant de finaliser votre achat</li>
+                    <li>Une confirmation de commande sera envoyée à votre adresse email</li>
+                    <li>Les commandes ne peuvent pas être annulées après confirmation</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">3.3 Paiement</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Nous acceptons les cartes bancaires et les virements</li>
+                    <li>Le paiement doit être effectué au moment de la commande</li>
+                    <li>Nous utilisons des systèmes de paiement sécurisés</li>
+                    <li>Vous êtes responsable de la sécurité de vos identifiants</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Livraison</h2>
+                <h3 class="text-xl font-semibold text-gray-800 mt-3 mb-2">4.1 Délais</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Livraison standard : 5 à 10 jours ouvrables</li>
+                    <li>Livraison express : 2 à 3 jours ouvrables (tarif supplémentaire)</li>
+                    <li>Les délais commencent à partir de la confirmation du paiement</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">4.2 Frais</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Livraison gratuite en France métropolitaine</li>
+                    <li>Frais supplémentaires pour les DOM-TOM et l'international</li>
+                    <li>Les frais de livraison sont indiqués avant validation de commande</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">4.3 Responsabilité</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Plane & Terre n'est responsable que jusqu'à la livraison</li>
+                    <li>Vérifiez le colis à la réception</li>
+                    <li>Signalez tout dommage dans les 48 heures</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Retours et Remboursements</h2>
+                <h3 class="text-xl font-semibold text-gray-800 mt-3 mb-2">5.1 Droit de Rétractation</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Vous avez 14 jours pour retourner votre produit</li>
+                    <li>Le produit doit être en bon état et dans son emballage original</li>
+                    <li>Les frais de retour sont à votre charge</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">5.2 Processus de Retour</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Contactez notre service client pour initier un retour</li>
+                    <li>Envoyez le produit à l'adresse fournie</li>
+                    <li>Le remboursement sera effectué sous 14 jours après réception</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">6. Propriété Intellectuelle</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Tous les contenus du site sont protégés par le droit d'auteur</li>
+                    <li>Vous ne pouvez pas reproduire, distribuer ou utiliser ce contenu sans permission</li>
+                    <li>Les images des produits sont libres de droit (Creative Commons)</li>
+                    <li>Vous respectez les marques et logos de Plane & Terre</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">7. Limitations de Responsabilité</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Plane & Terre ne sera pas responsable des dommages indirects</li>
+                    <li>Le site est fourni « en l'état » sans garantie</li>
+                    <li>Nous ne sommes pas responsables des interruptions de service</li>
+                    <li>La responsabilité est limitée au montant de votre commande</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">8. Comportement des Utilisateurs</h2>
+                <p>Vous acceptez de ne pas :</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Utiliser le site de manière illégale</li>
+                    <li>Harasser ou menacer d'autres utilisateurs</li>
+                    <li>Publier du contenu offensant ou discriminatoire</li>
+                    <li>Tenter de contourner les mesures de sécurité</li>
+                    <li>Utiliser des robots ou des scripts d'automatisation</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">9. Accès au Site</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Plane & Terre se réserve le droit de refuser l'accès</li>
+                    <li>Nous pouvons suspendre votre compte en cas de violation</li>
+                    <li>Le site peut être indisponible pour maintenance</li>
+                    <li>Nous ne sommes pas responsables des interruptions non planifiées</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">10. Données Personnelles</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Consultez notre <a href="politique-confidentialite.html" class="text-blue-600 hover:underline">Politique de Confidentialité</a></li>
+                    <li>Nous collectons vos données pour traiter votre commande</li>
+                    <li>Vos données sont protégées conformément au RGPD</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">11. Liens Externes</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Le site peut contenir des liens vers des sites tiers</li>
+                    <li>Nous ne contrôlons pas ces sites externes</li>
+                    <li>Nous ne sommes pas responsables de leur contenu</li>
+                    <li>L'accès à ces liens se fait à vos propres risques</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">12. Modifications des Conditions</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Plane & Terre peut modifier ces conditions à tout moment</li>
+                    <li>Les modifications seront publiées sur cette page</li>
+                    <li>L'utilisation continue du site implique l'acceptation des modifications</li>
+                    <li>Les modifications s'appliquent aux futures commandes</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">13. Droit Applicable</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Ces conditions sont régies par la loi française</li>
+                    <li>Les tribunaux français sont compétents en cas de litige</li>
+                    <li>En cas de différend, nous essayons d'abord de trouver une résolution à l'amiable</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">14. Contact et Support</h2>
+                <p>
+                    <strong>Plane & Terre</strong><br>
+                    Email: <a href="mailto:support@planeeterre.com" class="text-blue-600 hover:underline">support@planeeterre.com</a><br>
+                    Tél: +33 1 23 45 67 89<br>
+                    Adresse: 123 Avenue du Vol, 75001 Paris, France
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">15. Résolution des Litiges</h2>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Veuillez nous contacter en premier lieu</li>
+                    <li>Nous disposons de 30 jours pour répondre</li>
+                    <li>Vous pouvez faire appel à un service de médiation</li>
+                    <li>Plateforme de résolution des litiges: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" class="text-blue-600 hover:underline">ec.europa.eu/consumers/odr/</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="mt-12 p-6 bg-blue-50 rounded-lg border border-blue-200">
+            <p class="text-sm text-gray-600"><strong>Dernière mise à jour :</strong> 24 février 2026</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4 mt-16">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h4 class="font-bold text-white mb-4">Plane & Terre</h4>
+                <p class="text-sm">Les meilleurs sièges d'avion pour votre confort</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Navigation</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="index.html" class="hover:text-white transition">Accueil</a></li>
+                    <li><a href="produits.html" class="hover:text-white transition">Produits</a></li>
+                    <li><a href="panier.html" class="hover:text-white transition">Panier</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Légal</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="politique-confidentialite.html" class="hover:text-white transition">Politique de Confidentialité</a></li>
+                    <li><a href="conditions-utilisation.html" class="hover:text-white transition">Conditions d'Utilisation</a></li>
+                    <li><a href="mentions-legales.html" class="hover:text-white transition">Mentions Légales</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Contact</h4>
+                <ul class="text-sm space-y-2">
+                    <li>Email: info@planeeterre.com</li>
+                    <li>Tél: +33 1 23 45 67 89</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8">
+            <p class="text-center text-sm">&copy; 2026 Plane & Terre. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
